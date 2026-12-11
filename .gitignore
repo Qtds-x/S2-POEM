@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+*.so
+*.pyd
+*.dll
+/weights/**/best_train_loss_seed*.pt
+/weights/**/best_val_loss_seed*.pt
+/weights/**/best_iou_seed*.pt

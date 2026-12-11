@@ -1,0 +1,7 @@
+*
+!/.gitignore
+!/DOWNLOAD.md
+!/train/
+!/val/
+!/test/
+!/*/.gitkeep
