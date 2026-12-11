@@ -66,8 +66,7 @@ class V_AdaNILIF(spconv.SparseModule):
 
             q = Quant.apply(u, 0.0, float(self.D))
             s = q / self.D
-            mem = u - s
-            #mem = u - q
+            mem = u - q
             outs.append(x.replace_feature(s))
 
         return outs
@@ -99,8 +98,7 @@ class VC_AdaNILIF(spconv.SparseModule):
 
             q = Quant.apply(u, 0.0, float(self.D))
             s = q / self.D
-            mem = u - s
-            #mem = u - q
+            mem = u - q
             outs.append(x.replace_feature(s))
 
         return outs
@@ -126,7 +124,7 @@ class learnableNILIF(spconv.SparseModule):
 
             q = Quant.apply(u, 0.0, float(self.D))
             s = q / self.D
-            mem = u - s
+            mem = u - q
             outs.append(x.replace_feature(s))
 
         return outs 
@@ -182,7 +180,7 @@ class FixedDecayNILIF(spconv.SparseModule):
 
             q = Quant.apply(u, 0.0, float(self.D))
             s = q / self.D
-            mem = u - s
+            mem = u - q
             outs.append(x.replace_feature(s))
 
         return outs
