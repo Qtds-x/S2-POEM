@@ -34,25 +34,20 @@ def make_loader(dataset, shuffle):
     )
 
 
-def validate(model, loader, criterion):
+def validate(model, loader):
     evaluator = evalute(cfg)
-    total_loss = 0.0
-    total_events = 0
     model.eval()
     with torch.inference_mode():
         for sample, events in enumerate(loader):
-            labels = events["seg_label"].float().cuda()
+            labels = events["seg_label"].float()
             point_to_voxel = events["p2v_map"].long().cuda()
-            predictions, voxels = model(events["voxel_ev"])
-            loss = criterion(voxels, point_to_voxel, predictions, labels)
-            total_loss += float(loss) * labels.numel()
-            total_events += labels.numel()
+            predictions, _ = model(events["voxel_ev"])
             evaluator.matches[str(sample)] = {
                 "seg_pred": predictions[point_to_voxel].reshape(-1).cpu(),
-                "seg_gt": labels.cpu(),
+                "seg_gt": labels,
             }
     iou = evaluator.evaluate_semantic_segmantation_miou(cfg.segmentation_thresh)
-    return total_loss / total_events, float(iou)
+    return float(iou)
 
 
 def main():
@@ -77,7 +72,6 @@ def main():
 
     os.makedirs(cfg.model_save_root, exist_ok=True)
     best_train_loss = float("inf")
-    best_val_loss = float("inf")
     best_iou = float("-inf")
 
     for epoch in range(cfg.epochs):
@@ -110,14 +104,8 @@ def main():
         scheduler.step()
 
         if epoch >= cfg.val_start_epoch:
-            val_loss, iou = validate(model, val_loader, criterion)
-            print(f"Validation loss: {val_loss:.6f} | Validation IoU: {iou:.6f}")
-            if val_loss < best_val_loss:
-                best_val_loss = val_loss
-                torch.save(
-                    model.state_dict(),
-                    os.path.join(cfg.model_save_root, f"best_val_loss_seed{seed}.pt"),
-                )
+            iou = validate(model, val_loader)
+            print(f"Validation IoU: {iou:.6f}")
             if iou > best_iou:
                 best_iou = iou
                 torch.save(
@@ -126,7 +114,6 @@ def main():
                 )
 
     print(f"Best training loss: {best_train_loss:.6f}")
-    print(f"Best validation loss: {best_val_loss:.6f}")
     print(f"Best validation IoU: {best_iou:.6f}")
     print(f"Checkpoints: {cfg.model_save_root}")
 
