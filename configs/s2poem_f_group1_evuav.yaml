@@ -1,0 +1,36 @@
+STRUCTURE:
+  model: s2poem_f
+  model_name: S2POEMF
+  normalization: group1
+  input_channel: 8
+
+DATA:
+  root: EV-UAV-dataset
+  train_split: train
+  val_split: val
+  test_split: test
+  whole_t: 8000
+  res: [346, 260]
+  spatial_shape: [352, 288, 8192]
+
+TRAIN:
+  seed: 37
+  epochs: 50
+  batch_size: 1
+  lr: 0.001
+  lr_step_size: 10
+  lr_gamma: 0.1
+  k: 3
+  t: 5
+  max_events_num: 700000
+  val_start_epoch: 0
+  model_save_root: weights/s2poem_f_group1
+
+TEST:
+  model_path: weights/S2POEMF_GN.pt
+  max_eval_events_num: null
+  segmentation_thresh: 0.9
+  roc: true
+  confidence_thresh: 0.9
+  pd_detT: 50
+  correct_thresh: 0.0001
