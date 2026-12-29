@@ -9,6 +9,8 @@
 
 </div>
 
+https://github.com/user-attachments/assets/c8fb9603-d0a5-41a9-94e9-568417bab8dd
+
 ---
 
 ## 🔥 News
@@ -19,8 +21,6 @@
 ## 💡 Overview
 
 Event-based small object detection (EVSOD) is challenging because small targets provide limited appearance cues and generate sparse, asynchronous event streams. Rather than treating event polarity merely as a binary input, **S<sup>2</sup>-POEM** exploits the polarity-encoded motion cues inherent in event generation through spiking sparse neural networks.
-
-<!-- Figure 1 (Spatiotemporal Polarity Correlation) can be added here once provided -->
 
 **Key components:**
 
